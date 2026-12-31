@@ -1,0 +1,100 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release-universal-dmg:
+    name: Build Universal macOS DMG & Publish Release
+    runs-on: macos-26
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Toolchain
+        run: |
+          sw_vers
+          uname -m
+          xcode-select -p
+          swift --version
+
+      - name: Run Full Test Suite
+        run: ./scripts/test.sh
+
+      - name: Build Universal Binary (arm64 + x86_64)
+        run: |
+          swift build -c release --arch arm64 --arch x86_64 --product OrbitRing
+          bin=$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)
+          echo "BIN_PATH=$bin/OrbitRing" >> "$GITHUB_ENV"
+          file "$bin/OrbitRing"
+          lipo -archs "$bin/OrbitRing"
+
+      - name: Assemble App Bundle & Universal DMG
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d)
+          app="$stage/OrbitRing.app"
+          icons="$stage/OrbitRing.iconset"
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$icons"
+          install -m 755 "$BIN_PATH" "$app/Contents/MacOS/OrbitRing"
+          cp Packaging/Info.plist "$app/Contents/Info.plist"
+
+          for n in 16 32 128 256 512; do
+            for scale in 1 2; do
+              suffix=""
+              if [[ $scale == 2 ]]; then suffix="@2x"; fi
+              px=$((n * scale))
+              sips -z "$px" "$px" Packaging/OrbitRing.png --out "$icons/icon_${n}x${n}${suffix}.png" >/dev/null
+            done
+          done
+          iconutil -c icns "$icons" -o "$app/Contents/Resources/OrbitRing.icns"
+          plutil -lint "$app/Contents/Info.plist"
+
+          codesign --force --sign - --options runtime --timestamp=none "$app"
+          codesign --verify --strict --verbose=2 "$app"
+
+          version=$(defaults read "$app/Contents/Info.plist" CFBundleShortVersionString)
+          mkdir -p dist
+          dmg_stage="$stage/dmg"
+          mkdir -p "$dmg_stage"
+          ditto "$app" "$dmg_stage/OrbitRing.app"
+          ln -s /Applications "$dmg_stage/Applications"
+
+          dmg="dist/OrbitRing-${version}-universal.dmg"
+          hdiutil create -volname "OrbitRing ${version}" -srcfolder "$dmg_stage" -ov -format UDZO "$dmg"
+          hdiutil verify "$dmg"
+          (cd dist && shasum -a 256 "OrbitRing-${version}-universal.dmg" > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: OrbitRing ${{ inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          body: |
+            ### OrbitRing Universal macOS Release (Apple Silicon + Intel)
+
+            #### Installation / 安装方式
+            1. Download `OrbitRing-*-universal.dmg` below and drag **`OrbitRing.app`** into **`Applications`**.
+            2. Launch **OrbitRing** from Applications or Spotlight.
+            3. Follow the built-in Accessibility permission guide (auto-detects once enabled).
+
+            > **Note on unsigned / ad-hoc open-source build（未公证开源构建说明）**：
+            > Because this is a community open-source release without a paid Apple Developer ID notarization certificate, macOS Gatekeeper may show a warning on first launch. Open **System Settings → Privacy & Security** and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/OrbitRing.app`), or build & sign locally in Xcode with your free Apple ID.
+          files: |
+            dist/OrbitRing-*-universal.dmg
+            dist/SHA256SUMS.txt

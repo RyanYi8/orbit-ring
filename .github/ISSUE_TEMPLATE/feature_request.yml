@@ -1,0 +1,25 @@
+name: Feature Request / 功能建议
+description: Suggest a new feature or UX improvement for OrbitRing
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case / 使用场景
+      description: What workflow or problem would this feature help you with?
+      placeholder: e.g. I want different rings when working in Xcode vs. Safari...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 期望效果
+      description: Describe how you envision the interaction or setting working.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Additional Context / 补充说明或参考
+      description: Optional mockups, references, or extra details.

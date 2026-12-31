@@ -3,11 +3,19 @@
   <h1>OrbitRing</h1>
   <p><strong>Lightweight Native macOS Radial Launcher</strong></p>
   <p>Menu-bar resident · Screen-centered radial ring · Double-tap ⌘ trigger · 3–8 customizable slots · 100% local & offline</p>
+  <p>
+    <a href="https://github.com/RyanYi8/orbit-ring/releases"><img src="https://img.shields.io/github/v/release/RyanYi8/orbit-ring?label=Release&color=007AFF" alt="Release" /></a>
+    <a href="https://github.com/RyanYi8/orbit-ring/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RyanYi8/orbit-ring/ci.yml?branch=main&label=CI" alt="CI" /></a>
+    <img src="https://img.shields.io/badge/macOS-15.0%2B-black?logo=apple" alt="macOS 15.0+" />
+    <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2" />
+    <img src="https://img.shields.io/badge/Dependencies-Zero-28CD41" alt="Zero Dependencies" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
+  </p>
   <p><a href="README.md">简体中文</a> | <strong>English</strong></p>
 </div>
 
 <p align="center">
-  <img src="assets/hero-ring.png" alt="OrbitRing floating radial overlay" width="820" />
+  <img src="assets/demo.gif" alt="OrbitRing interactive demo" width="760" />
 </p>
 
 ---
@@ -23,12 +31,14 @@
 
 ---
 
-## Installation & First-Time Setup
+## Download, Installation & First-Time Setup
 
-### 1. Install the App
-1. Download or build `OrbitRing-1.1.dmg` (see **Local Build & Development** below).
+### 1. Download & Install
+1. Download the latest Universal installer `OrbitRing-*-universal.dmg` from [**GitHub Releases**](https://github.com/RyanYi8/orbit-ring/releases) (runs natively on both Apple Silicon and Intel Macs).
 2. Double-click the `.dmg` and drag **`OrbitRing.app`** into the **`Applications`** folder.
 3. Launch **OrbitRing** from Applications or Spotlight. A circular OrbitRing icon will appear in your macOS menu bar.
+
+> **First-launch Gatekeeper note**: Because this open-source release is not notarized with a paid Apple Developer ID, macOS may show an unverified-developer prompt on first launch. Go to **System Settings → Privacy & Security** and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/OrbitRing.app`), or build and sign locally in Xcode with your free Apple ID.
 
 ### 2. Grant Accessibility Permission
 OrbitRing requires macOS **Accessibility** permission to listen for global shortcuts, capture ring clicks without pass-through, and restore running app windows.
@@ -48,6 +58,11 @@ OrbitRing requires macOS **Accessibility** permission to listen for global short
 ## User Guide
 
 ### 1. Summoning & Using the Ring
+
+<p align="center">
+  <img src="assets/hero-ring.png" alt="OrbitRing floating radial overlay" width="760" />
+</p>
+
 - **Open the Ring**: Press your configured global shortcut (e.g. **Double-tap `⌘`**) in any non-excluded app. The radial menu appears centered on the screen containing your cursor.
 - **Launch an Item**: Move the pointer onto a configured sector (the sector and outer arc highlight live while the center displays the item's name and type), then **left-click** to trigger the confirmation animation and launch or raise the target immediately.
 - **Dismiss the Ring**:
@@ -59,7 +74,7 @@ OrbitRing requires macOS **Accessibility** permission to listen for global short
 Click the OrbitRing icon in the menu bar → **Settings…** (`⌘,`) and open the **Ring Configuration** (`圆环配置`) tab:
 
 <p align="center">
-  <img src="assets/settings-ring.png" alt="OrbitRing slot configuration settings" width="840" />
+  <img src="assets/settings-ring.png" alt="OrbitRing slot configuration settings" width="820" />
 </p>
 
 - **Choose Slot Count (`3–8`)**: Use the segmented control at the top to pick between `3` and `8` slots. Sectors divide `360°` evenly clockwise starting at 12 o'clock (Slot 1). Lowering the count hides extra configured slots without losing data; increasing it restores them automatically.
@@ -70,7 +85,7 @@ Click the OrbitRing icon in the menu bar → **Settings…** (`⌘,`) and open t
 Switch to the **Trigger & General** (`触发与通用`) tab:
 
 <p align="center">
-  <img src="assets/settings-trigger.png" alt="OrbitRing trigger and general settings" width="800" />
+  <img src="assets/settings-trigger.png" alt="OrbitRing trigger and general settings" width="780" />
 </p>
 
 - **Record Global Shortcut**: Click the shortcut button to record (press `Esc` to cancel):
@@ -85,6 +100,18 @@ Switch to the **Trigger & General** (`触发与通用`) tab:
 - **Accidental-Trigger Prevention**: Toggle **Pause in full-screen apps** or add apps (such as games or remote desktop clients) to the **Excluded Apps** list so shortcuts pass straight through when those apps are frontmost.
 - **Menu Bar Controls**: Click the menu bar icon to inspect live status, pause/resume global triggers, open Settings, or quit OrbitRing.
 - **Backup & Restore**: Export all slots and preferences to a local JSON file or import a validated JSON backup from the **Backup & Permissions** tab.
+
+---
+
+## Roadmap
+
+Let us know what you'd love to see next in [Issues](https://github.com/RyanYi8/orbit-ring/issues) or [Discussions](https://github.com/RyanYi8/orbit-ring/discussions)!
+
+- [ ] **Placement preference**: Toggle between screen-centered and cursor-centered opening
+- [ ] **Multiple rings & nested sub-rings**: Bind different rings to separate shortcuts or submenus
+- [ ] **Context-aware rings**: Automatically switch rings based on the active frontmost app
+- [ ] **Expanded actions**: Shell / AppleScript runners, Shortcuts integration, and system controls
+- [ ] **Keyboard selection & theming**: Number keys `1–8` quick launch, customizable ring size and colors
 
 ---
 
@@ -108,12 +135,11 @@ Switch to the **Trigger & General** (`触发与通用`) tab:
 # Build Release .app and drag-to-Applications .dmg (output in .build/dist/)
 ./scripts/package-app.sh
 ```
-> `package-app.sh` automatically signs with your local `Apple Development` certificate when available (or specify `ORBITRING_SIGN_IDENTITY`), falling back to ad-hoc signing otherwise.
 
 ---
 
-## Privacy & Security
+## Privacy, Feedback & License
 
-- **100% Local & Offline**: No accounts, no network calls, no telemetry, and no crash uploads.
-- **Least Privilege**: Only uses macOS Accessibility permission for local global shortcut handling and window restoration—no Screen Recording, Automation, Microphone, or Full Disk Access permissions requested.
-- **Local Storage**: Configuration is stored atomically at `~/Library/Application Support/OrbitRing/config.json`, with automatic backup and safe recovery if a file is ever corrupted.
+- **100% Local & Offline**: No accounts, no network calls, no telemetry, and no crash uploads. Configuration is stored atomically at `~/Library/Application Support/OrbitRing/config.json`.
+- **Feedback & Contributions**: Found a bug? Open a [**Bug Report**](https://github.com/RyanYi8/orbit-ring/issues/new?template=bug_report.yml). Have an idea? Submit a [**Feature Request**](https://github.com/RyanYi8/orbit-ring/issues/new?template=feature_request.yml) or Pull Request!
+- **License**: Released under the [MIT License](LICENSE). If OrbitRing makes your Mac workflow smoother, consider giving it a ⭐ **Star**!

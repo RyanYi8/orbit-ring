@@ -1,0 +1,45 @@
+name: Bug Report / 问题反馈
+description: Report a bug or unexpected behavior in OrbitRing
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description / 问题描述
+      description: Briefly describe what happened and what you expected.
+      placeholder: e.g. Clicking outside the ring didn't close it in...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: |
+        1. Press trigger shortcut ...
+        2. Move pointer to ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: macOS & Hardware / 系统与硬件环境
+      description: macOS version, chip (Apple Silicon / Intel), and OrbitRing version.
+      placeholder: e.g. macOS 15.7.9, Apple M3 / Intel x86_64, OrbitRing v1.1
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Trigger Mode & Shortcut / 触发模式与快捷键
+      options:
+        - Click mode (Stay open) / 弹出常驻模式
+        - Hold mode (Hold & release) / 按住滑动松开模式
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or Additional Context / 截图或补充说明
+      description: Feel free to drag and drop screenshots or screen recordings here.
