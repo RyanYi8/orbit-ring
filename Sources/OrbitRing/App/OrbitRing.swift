@@ -144,13 +144,18 @@ final class OrbitRing: NSObject, NSApplicationDelegate, NSMenuDelegate, Observab
         if !issue.isEmpty { add("刷新状态", #selector(refresh)) }
         add(paused ? "恢复唤起" : "暂停唤起", #selector(togglePause))
         menu.addItem(.separator())
-        add("偏好设置…", #selector(settings), ",")
+        let prefs = menu.addItem(withTitle: "偏好设置…", action: #selector(settings), keyEquivalent: ",")
+        prefs.keyEquivalentModifierMask = [.command, .option]
+        prefs.target = self
         add("关于 OrbitRing", #selector(about))
         menu.addItem(withTitle: "退出 OrbitRing", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     }
     @objc func about() {
-        NSApp.activate()
-        NSApp.orderFrontStandardAboutPanel(nil)
+        DispatchQueue.main.async {
+            NSRunningApplication.current.activate(options: [.activateAllWindows])
+            NSApp.activate(ignoringOtherApps: true)
+            NSApp.orderFrontStandardAboutPanel(nil)
+        }
     }
     @objc func togglePause() {
         input.cancel()
@@ -159,8 +164,10 @@ final class OrbitRing: NSObject, NSApplicationDelegate, NSMenuDelegate, Observab
     }
     @objc func authorize() {
         if permission { openAccessibility(); return }
-        showGuide()
-        refresh()
+        DispatchQueue.main.async {
+            self.showGuide()
+            self.refresh()
+        }
     }
     private func openAccessibility() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"),
@@ -193,5 +200,7 @@ final class OrbitRing: NSObject, NSApplicationDelegate, NSMenuDelegate, Observab
         polling?.cancel()
         polling = nil
     }
-    @objc func settings() { showSettings() }
+    @objc func settings() {
+        DispatchQueue.main.async { self.showSettings() }
+    }
 }

@@ -452,19 +452,12 @@ func independentV11ClickNoPassThroughAndBoundaryAdversarial(slotCount: Int) thro
                 #expect(emptyClick.finish(at: onEdge, mouse: false) == .none)
             }
 
-            // 非全空点击中心：Hold 取消关闭；Click 保持打开不消失
+            // 点击圆盘中间（无论是否为空）：双模式均直接打开偏好设置并关闭会话
             var centerClick = RingSession(placement: placement, mode: mode, occupied: occupied, slotCount: slotCount)
             centerClick.move(onEdge)
-            if mode == .click {
-                #expect(centerClick.click(at: center, secondary: false) == .none)
-                #expect(centerClick.open)
-                #expect(centerClick.click(at: justOutside, secondary: false) == .cancel)
-                #expect(!centerClick.open)
-            } else {
-                #expect(centerClick.click(at: center, secondary: false) == .cancel)
-                #expect(!centerClick.open)
-                #expect(centerClick.finish(at: onEdge, mouse: false) == .none)
-            }
+            #expect(centerClick.click(at: center, secondary: false) == .configure)
+            #expect(!centerClick.open)
+            #expect(centerClick.finish(at: onEdge, mouse: false) == .none)
 
             // 右键点击：环外双模式均取消；环内 Hold 取消、Click 保持打开
             for p in [onEdge, center, justOutside] {

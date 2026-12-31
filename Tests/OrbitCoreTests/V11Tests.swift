@@ -14,7 +14,7 @@ func mouseAlwaysEndsSession(mode: Mode) throws {
     let cases: [(Set<Int>, Point, Outcome, Bool)] = [
         ([0], north, .perform(0), false),
         ([0], empty, stayOpenOnEmptyOrCenter ? .none : .cancel, stayOpenOnEmptyOrCenter),
-        ([0], center, stayOpenOnEmptyOrCenter ? .none : .cancel, stayOpenOnEmptyOrCenter),
+        ([0], center, .configure, false),
         ([0], outside, .cancel, false),
         ([], north, stayOpenOnEmptyOrCenter ? .none : .cancel, stayOpenOnEmptyOrCenter),
         ([], center, .configure, false),

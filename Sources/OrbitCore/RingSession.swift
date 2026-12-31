@@ -79,7 +79,7 @@ public struct RingSession: Sendable {
         if mouse && mode == .click {
             let c = placement.center
             selection = Geometry.sector(dx: p.x - c.x, dy: p.y - c.y, count: slotCount).map(Selection.sector) ?? .center
-            if selection == .center && occupied.isEmpty {
+            if selection == .center {
                 open = false
                 return .configure
             }
@@ -87,12 +87,12 @@ public struct RingSession: Sendable {
                 open = false
                 return .perform(i)
             }
-            // Keep the ring open when clicking an empty slot or non-empty center in click mode.
+            // Keep the ring open when clicking an empty slot in click mode.
             return .none
         }
         move(p)
         open = false
-        if mouse && selection == .center && occupied.isEmpty { return .configure }
+        if mouse && selection == .center { return .configure }
         guard !mouse || !outside, case .sector(let i) = selection, occupied.contains(i) else { return .cancel }
         return .perform(i)
     }

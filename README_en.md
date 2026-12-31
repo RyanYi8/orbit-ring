@@ -67,13 +67,14 @@ OrbitRing requires macOS **Accessibility** permission to listen for global short
 
 - **Open the Ring**: Press your configured global shortcut (e.g. **Double-tap `⌘`**) in any non-excluded app. The radial menu appears centered on the screen containing your cursor.
 - **Launch an Item**: Move the pointer onto a configured sector (the sector and outer arc highlight live while the center displays the item's name and type), then **left-click** to trigger the confirmation animation and launch or raise the target immediately.
+- **Quick Settings Access**: Move the pointer to the center disk (`偏好设置 / 点击打开`) and left-click anytime to jump straight to OrbitRing Settings.
 - **Dismiss the Ring**:
   - Click anywhere **outside the ring** to close immediately (clicks are consumed and never pass through to underlying windows);
   - Press `Esc` or press your global shortcut again;
-  - Clicking an empty slot or the center disk (when slots exist) keeps the ring open without passing clicks through.
+  - Clicking an empty slot keeps the ring open without passing clicks through.
 
 ### 2. Configuring Slots & Slot Count
-Click the OrbitRing icon in the menu bar → **Settings…** (`⌘,`) and open the **Ring Layout** tab:
+Click the OrbitRing icon in the menu bar → **Settings…** (`⌥⌘,`) and open the **Ring Layout** tab:
 
 <p align="center">
   <img src="assets/en/settings-ring.png" alt="OrbitRing slot configuration settings" width="820" />

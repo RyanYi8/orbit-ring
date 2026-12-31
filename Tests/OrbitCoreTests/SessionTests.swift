@@ -81,7 +81,7 @@ private func session(_ mode: Mode, occupied: Set<Int> = [0]) throws -> RingSessi
     s.move(north)
     #expect(s.selection == .sector(0))
     for (d, result, shouldStayOpen) in [
-        (Geometry.dead, Outcome.none, true),
+        (Geometry.dead, Outcome.configure, false),
         (Geometry.dead + 0.01, .perform(0), false),
         (Geometry.radius, .perform(0), false),
         (Geometry.radius + 0.01, .cancel, false)

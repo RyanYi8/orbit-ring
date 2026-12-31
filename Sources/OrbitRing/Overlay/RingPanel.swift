@@ -276,7 +276,8 @@ private final class RingView: NSView {
     }
     func select(_ selection: Selection, animate: Bool) {
         selected = selection
-        var title = "选择项目", subtitle = "点外部关闭"
+        let centerHover = selection == .center
+        var title = "偏好设置", subtitle = "点击打开"
         if tiles.isEmpty { title = "圆环为空"; subtitle = "点此配置" }
         if selection == .guarded { title = "选择项目"; subtitle = "点外部关闭" }
         if selection == .outside { title = "点击外部"; subtitle = "关闭圆盘" }
@@ -286,10 +287,14 @@ private final class RingView: NSView {
         }
         headline.stringValue = title
         detail.stringValue = subtitle
-        detail.textColor = tiles.isEmpty ? .systemBlue : .secondaryLabelColor
+        detail.textColor = (tiles.isEmpty || centerHover) ? .systemBlue : .secondaryLabelColor
         CATransaction.begin()
         CATransaction.setDisableActions(!animate)
         CATransaction.setAnimationDuration(reduced ? 0.08 : 0.09)
+        if !confirming {
+            disk.borderColor = centerHover ? NSColor.systemBlue.withAlphaComponent(0.65).cgColor : nil
+            disk.borderWidth = centerHover ? 1.5 : 0
+        }
         for i in icons.indices {
             let active = selection == .sector(i) && tiles[i] != nil
             let color: NSColor = tiles[i]?.invalid == true ? .systemOrange : .systemBlue

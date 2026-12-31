@@ -5,7 +5,9 @@ extension OrbitRing: NSWindowDelegate {
     func setupMenus() {
         let bar = NSMenu()
         let main = NSMenu()
-        main.addItem(withTitle: "偏好设置…", action: #selector(settings), keyEquivalent: ",").target = self
+        let prefs = main.addItem(withTitle: "偏好设置…", action: #selector(settings), keyEquivalent: ",")
+        prefs.keyEquivalentModifierMask = [.command, .option]
+        prefs.target = self
         main.addItem(withTitle: "关闭窗口", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         main.addItem(withTitle: "退出 OrbitRing", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         bar.addItem(withTitle: "OrbitRing", action: nil, keyEquivalent: "").submenu = main
@@ -16,6 +18,14 @@ extension OrbitRing: NSWindowDelegate {
         }
         bar.addItem(withTitle: "编辑", action: nil, keyEquivalent: "").submenu = edit
         NSApp.mainMenu = bar
+    }
+    private func present(_ window: NSWindow) {
+        if window.isMiniaturized { window.deminiaturize(nil) }
+        window.collectionBehavior.insert(.moveToActiveSpace)
+        NSRunningApplication.current.activate(options: [.activateAllWindows])
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+        window.orderFrontRegardless()
     }
     func showSettings() {
         guideWindow?.close()
@@ -35,15 +45,13 @@ extension OrbitRing: NSWindowDelegate {
             settingsWindow = window
             watchTargets()
         }
-        NSApp.activate()
-        settingsWindow?.makeKeyAndOrderFront(nil)
+        if let settingsWindow { present(settingsWindow) }
         refresh()
         checkPaths()
     }
     func showGuide() {
         if let guideWindow {
-            NSApp.activate()
-            guideWindow.makeKeyAndOrderFront(nil)
+            present(guideWindow)
             return
         }
         let size = NSSize(width: 448, height: 390)
@@ -57,8 +65,7 @@ extension OrbitRing: NSWindowDelegate {
         window.setContentSize(size)
         guideWindow = window
         window.center()
-        NSApp.activate()
-        window.makeKeyAndOrderFront(nil)
+        present(window)
     }
     func windowWillClose(_ notification: Notification) {
         guard let window = notification.object as? NSWindow else { return }

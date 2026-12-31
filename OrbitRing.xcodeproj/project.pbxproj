@@ -35,6 +35,7 @@
 		A30000030000000000000001 /* OrbitCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OrbitCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A30000040000000000000001 /* OrbitRing.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = OrbitRing.icns; path = Packaging/OrbitRing.icns; sourceTree = "<group>"; };
 		A30000050000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Packaging/Info.plist; sourceTree = "<group>"; };
+		A30000060000000000000001 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Signing.xcconfig; path = Config/Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -111,6 +112,7 @@
 			children = (
 				A30000050000000000000001 /* Info.plist */,
 				A30000040000000000000001 /* OrbitRing.icns */,
+				A30000060000000000000001 /* Signing.xcconfig */,
 			);
 			name = Packaging;
 			sourceTree = "<group>";
@@ -315,11 +317,11 @@
 		};
 		B20000050000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A30000060000000000000001 /* Signing.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -335,11 +337,11 @@
 		};
 		B20000060000000000000001 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A30000060000000000000001 /* Signing.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
