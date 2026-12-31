@@ -1,0 +1,430 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* libOrbitCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A30000010000000000000001 /* libOrbitCore.a */; };
+		A10000020000000000000001 /* libOrbitCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A30000010000000000000001 /* libOrbitCore.a */; };
+		A10000030000000000000001 /* OrbitRing.icns in Resources */ = {isa = PBXBuildFile; fileRef = A30000040000000000000001 /* OrbitRing.icns */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A20000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A90000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A70000010000000000000001;
+			remoteInfo = OrbitCore;
+		};
+		A20000020000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A90000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A70000010000000000000001;
+			remoteInfo = OrbitCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A30000010000000000000001 /* libOrbitCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libOrbitCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30000020000000000000001 /* OrbitRing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OrbitRing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30000030000000000000001 /* OrbitCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OrbitCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30000040000000000000001 /* OrbitRing.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = OrbitRing.icns; path = Packaging/OrbitRing.icns; sourceTree = "<group>"; };
+		A30000050000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Packaging/Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A40000010000000000000001 /* OrbitCore */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = OrbitCore;
+			path = Sources/OrbitCore;
+			sourceTree = "<group>";
+		};
+		A40000020000000000000001 /* OrbitRing */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = OrbitRing;
+			path = Sources/OrbitRing;
+			sourceTree = "<group>";
+		};
+		A40000030000000000000001 /* OrbitCoreTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = OrbitCoreTests;
+			path = Tests/OrbitCoreTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A50000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* libOrbitCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000030000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000020000000000000001 /* libOrbitCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A60000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000010000000000000001 /* OrbitCore */,
+				A40000020000000000000001 /* OrbitRing */,
+				A40000030000000000000001 /* OrbitCoreTests */,
+				A60000030000000000000001 /* Packaging */,
+				A60000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A60000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A30000010000000000000001 /* libOrbitCore.a */,
+				A30000020000000000000001 /* OrbitRing.app */,
+				A30000030000000000000001 /* OrbitCoreTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A60000030000000000000001 /* Packaging */ = {
+			isa = PBXGroup;
+			children = (
+				A30000050000000000000001 /* Info.plist */,
+				A30000040000000000000001 /* OrbitRing.icns */,
+			);
+			name = Packaging;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A70000010000000000000001 /* OrbitCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000020000000000000001 /* Build configuration list for PBXNativeTarget "OrbitCore" */;
+			buildPhases = (
+				A80000010000000000000001 /* Sources */,
+				A50000010000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A40000010000000000000001 /* OrbitCore */,
+			);
+			name = OrbitCore;
+			productName = OrbitCore;
+			productReference = A30000010000000000000001 /* libOrbitCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		A70000020000000000000001 /* OrbitRing */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000030000000000000001 /* Build configuration list for PBXNativeTarget "OrbitRing" */;
+			buildPhases = (
+				A80000020000000000000001 /* Sources */,
+				A50000020000000000000001 /* Frameworks */,
+				A80000040000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000010000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A40000020000000000000001 /* OrbitRing */,
+			);
+			name = OrbitRing;
+			productName = OrbitRing;
+			productReference = A30000020000000000000001 /* OrbitRing.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A70000030000000000000001 /* OrbitCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000040000000000000001 /* Build configuration list for PBXNativeTarget "OrbitCoreTests" */;
+			buildPhases = (
+				A80000030000000000000001 /* Sources */,
+				A50000030000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000020000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A40000030000000000000001 /* OrbitCoreTests */,
+			);
+			name = OrbitCoreTests;
+			productName = OrbitCoreTests;
+			productReference = A30000030000000000000001 /* OrbitCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A90000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+			};
+			buildConfigurationList = B10000010000000000000001 /* Build configuration list for PBXProject "OrbitRing" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = A60000010000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A60000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A70000010000000000000001 /* OrbitCore */,
+				A70000020000000000000001 /* OrbitRing */,
+				A70000030000000000000001 /* OrbitCoreTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A80000040000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000030000000000000001 /* OrbitRing.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A80000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A80000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A80000030000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA0000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A70000010000000000000001 /* OrbitCore */;
+			targetProxy = A20000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		AA0000020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A70000010000000000000001 /* OrbitCore */;
+			targetProxy = A20000020000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B20000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		B20000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		B20000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		B20000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Packaging/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.orbitring.OrbitRing;
+				PRODUCT_NAME = OrbitRing;
+			};
+			name = Debug;
+		};
+		B20000060000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Packaging/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.orbitring.OrbitRing;
+				PRODUCT_NAME = OrbitRing;
+			};
+			name = Release;
+		};
+		B20000070000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.orbitring.OrbitCoreTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		B20000080000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.orbitring.OrbitCoreTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B10000010000000000000001 /* Build configuration list for PBXProject "OrbitRing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B20000010000000000000001 /* Debug */,
+				B20000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B10000020000000000000001 /* Build configuration list for PBXNativeTarget "OrbitCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B20000030000000000000001 /* Debug */,
+				B20000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B10000030000000000000001 /* Build configuration list for PBXNativeTarget "OrbitRing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B20000050000000000000001 /* Debug */,
+				B20000060000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B10000040000000000000001 /* Build configuration list for PBXNativeTarget "OrbitCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B20000070000000000000001 /* Debug */,
+				B20000080000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A90000010000000000000001 /* Project object */;
+}

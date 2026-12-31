@@ -1,0 +1,21 @@
+# Build & SwiftPM artifacts
+.build/
+.swiftpm/
+
+# Xcode user state & derived data
+**/xcuserdata/
+DerivedData/
+*.xcresult
+*.xcuserdatad
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Internal engineering docs, prototypes & logs (keep README.md and assets/)
+docs/
+prototypes/
+AGENTS.md
+*.log
