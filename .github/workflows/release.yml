@@ -86,7 +86,10 @@ jobs:
           name: OrbitRing ${{ inputs.tag || github.ref_name }}
           generate_release_notes: true
           body: |
-            ### OrbitRing Universal macOS Release (Apple Silicon + Intel)
+            ### OrbitRing Universal macOS Release
+
+            - **System Requirements / 系统要求**: **macOS 15.0 (Sequoia) or later**
+            - **Architecture / 芯片架构**: **Universal Binary** (native Apple Silicon `arm64` + Intel `x86_64` in one `.dmg`, no separate downloads needed)
 
             #### Installation / 安装方式
             1. Download `OrbitRing-*-universal.dmg` below and drag **`OrbitRing.app`** into **`Applications`**.

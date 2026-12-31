@@ -15,7 +15,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/demo.gif" alt="OrbitRing interactive demo" width="760" />
+  <img src="assets/en/demo.gif" alt="OrbitRing interactive demo" width="760" />
 </p>
 
 ---
@@ -33,6 +33,8 @@
 
 ## Download, Installation & First-Time Setup
 
+> **System Requirements**: **macOS 15.0 (Sequoia) or later** · **Universal Binary** (ships native Apple Silicon `arm64` and Intel `x86_64` binaries in a single `.dmg`—no need to pick separate builds).
+
 ### 1. Download & Install
 1. Download the latest Universal installer `OrbitRing-*-universal.dmg` from [**GitHub Releases**](https://github.com/RyanYi8/orbit-ring/releases) (runs natively on both Apple Silicon and Intel Macs).
 2. Double-click the `.dmg` and drag **`OrbitRing.app`** into the **`Applications`** folder.
@@ -44,10 +46,10 @@
 OrbitRing requires macOS **Accessibility** permission to listen for global shortcuts, capture ring clicks without pass-through, and restore running app windows.
 
 <p align="center">
-  <img src="assets/permission-guide.png" alt="OrbitRing Accessibility permission guide" width="460" />
+  <img src="assets/en/permission-guide.png" alt="OrbitRing Accessibility permission guide" width="460" />
 </p>
 
-1. When launched without permission, OrbitRing automatically shows the onboarding guide. Click **Open System Settings** (`前往系统设置授权`).
+1. When launched without permission, OrbitRing automatically shows the onboarding guide. Click **Open System Settings**.
 2. In **System Settings → Privacy & Security → Accessibility**, enable **OrbitRing**.
 3. **No manual refresh needed**: The guide automatically detects permission changes and immediately switches to ready state once enabled, activating your global shortcut right away.
 
@@ -60,7 +62,7 @@ OrbitRing requires macOS **Accessibility** permission to listen for global short
 ### 1. Summoning & Using the Ring
 
 <p align="center">
-  <img src="assets/hero-ring.png" alt="OrbitRing floating radial overlay" width="760" />
+  <img src="assets/en/hero-ring.png" alt="OrbitRing floating radial overlay" width="760" />
 </p>
 
 - **Open the Ring**: Press your configured global shortcut (e.g. **Double-tap `⌘`**) in any non-excluded app. The radial menu appears centered on the screen containing your cursor.
@@ -71,10 +73,10 @@ OrbitRing requires macOS **Accessibility** permission to listen for global short
   - Clicking an empty slot or the center disk (when slots exist) keeps the ring open without passing clicks through.
 
 ### 2. Configuring Slots & Slot Count
-Click the OrbitRing icon in the menu bar → **Settings…** (`⌘,`) and open the **Ring Configuration** (`圆环配置`) tab:
+Click the OrbitRing icon in the menu bar → **Settings…** (`⌘,`) and open the **Ring Layout** tab:
 
 <p align="center">
-  <img src="assets/settings-ring.png" alt="OrbitRing slot configuration settings" width="820" />
+  <img src="assets/en/settings-ring.png" alt="OrbitRing slot configuration settings" width="820" />
 </p>
 
 - **Choose Slot Count (`3–8`)**: Use the segmented control at the top to pick between `3` and `8` slots. Sectors divide `360°` evenly clockwise starting at 12 o'clock (Slot 1). Lowering the count hides extra configured slots without losing data; increasing it restores them automatically.
@@ -82,10 +84,10 @@ Click the OrbitRing icon in the menu bar → **Settings…** (`⌘,`) and open t
 - **Reorder & Rename**: **Drag any two slots** in the visual ring editor to swap their positions, customize display names, or clear slots. All changes save automatically and take effect immediately.
 
 ### 3. Global Shortcut & Trigger Mode
-Switch to the **Trigger & General** (`触发与通用`) tab:
+Switch to the **Trigger & General** tab:
 
 <p align="center">
-  <img src="assets/settings-trigger.png" alt="OrbitRing trigger and general settings" width="780" />
+  <img src="assets/en/settings-trigger.png" alt="OrbitRing trigger and general settings" width="780" />
 </p>
 
 - **Record Global Shortcut**: Click the shortcut button to record (press `Esc` to cancel):

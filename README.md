@@ -33,6 +33,8 @@
 
 ## 下载、安装与首次授权
 
+> **系统要求**：**macOS 15.0（Sequoia）及以上** · **Universal 通用包**（同时内置 Apple Silicon `arm64` 与 Intel `x86_64` 原生代码，M 系列与 Intel Mac 下载同一个安装包即可，无需区分架构）。
+
 ### 1. 下载与安装
 1. 前往 [**GitHub Releases**](https://github.com/RyanYi8/orbit-ring/releases) 下载最新 Universal 通用版安装包 `OrbitRing-*-universal.dmg`（同时原生支持 Apple Silicon 与 Intel Mac）。
 2. 双击打开 `.dmg`，将 **`OrbitRing.app`** 拖入 **`Applications`**（应用程序）文件夹。
