@@ -3,6 +3,7 @@
   <h1>OrbitRing</h1>
   <p><strong>轻量级 macOS 原生径向环形启动器</strong></p>
   <p>菜单栏常驻 · 屏幕居中大圆盘 · 支持双击 ⌘ 唤起 · 3–8 槽位自由定制 · 100% 本地离线</p>
+  <p><strong>简体中文</strong> | <a href="README_en.md">English</a></p>
 </div>
 
 <p align="center">
